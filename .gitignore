@@ -1,0 +1,17 @@
+# Khong dua thong tin nhay cam va file core/media len GitHub
+/wp-config.php
+/.htaccess
+/wp-admin/
+/wp-includes/
+/wp-*.php
+/index.php
+/xmlrpc.php
+
+# Khong dua video/anh uploads, cache va log
+/wp-content/uploads/
+/wp-content/cache/
+/wp-content/upgrade/
+*.log
+*.sql
+.DS_Store
+Thumbs.db
