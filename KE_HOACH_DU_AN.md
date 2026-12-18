@@ -7,7 +7,15 @@
 
 ---
 
-## 1. Mục tiêu & Phạm vi dự án
+## 1. Các bước thực hiện kế hoạch xây dựng dự án
+
+1. **Nhờ AI gợi ý themes:** Lúc đầu em có nhờ các công cụ AI gợi ý về themes theo chủ đề anime, đồng thời kết hợp cả chức năng buôn bán và chuyên mục tin tức, thông báo của các bộ anime.
+2. **Xem AI tạo themes và lựa chọn theme hợp ý:** Xem các mẫu themes do AI tạo ra và đề xuất, so sánh bố cục rồi lựa chọn theme hợp ý nhất là **Neko Station**.
+3. **Thêm nút chức năng và các mục chính:** Thêm những nút như **Đăng nhập** và **thanh tìm kiếm**, cùng các mục chính như **Tin tức**, **Mua sắm (Góc sưu tầm)** và **Kho phim** *(sau đó tiếp tục bổ sung thêm Liên hệ khách hàng qua Zalo, mã giảm giá, phép tính xác nhận đăng nhập và tự động sao lưu lên Google Drive)*.
+
+---
+
+## 2. Mục tiêu & Phạm vi dự án
 
 ### Mục tiêu
 Xây dựng một website hoàn chỉnh kết hợp **3 chức năng chính** trong cùng một giao diện thống nhất:
@@ -23,7 +31,7 @@ Xây dựng một website hoàn chỉnh kết hợp **3 chức năng chính** tr
 
 ---
 
-## 2. Phân công nhiệm vụ
+## 3. Phân công nhiệm vụ
 
 *(Ghi chú: Bạn có thể bổ sung/chỉnh sửa họ tên và MSSV các thành viên khác nếu thực hiện theo nhóm.)*
 
@@ -35,7 +43,7 @@ Xây dựng một website hoàn chỉnh kết hợp **3 chức năng chính** tr
 
 ---
 
-## 3. Kiến trúc trang & Chức năng chính
+## 4. Kiến trúc trang & Chức năng chính
 
 ### Cấu trúc điều hướng (nằm phía trên thanh tìm kiếm)
 - **Trang chủ (`/`):** Tinh gọn, chỉ hiển thị mục **Mới cập nhật** (các bộ anime mới nhất).
@@ -54,7 +62,7 @@ Xây dựng một website hoàn chỉnh kết hợp **3 chức năng chính** tr
 
 ---
 
-## 4. Lộ trình triển khai theo từng giai đoạn
+## 5. Lộ trình triển khai theo từng giai đoạn
 
 | Giai đoạn | Nội dung thực hiện | Sản phẩm đầu ra |
 |---|---|---|
@@ -67,7 +75,7 @@ Xây dựng một website hoàn chỉnh kết hợp **3 chức năng chính** tr
 
 ---
 
-## 5. Kế hoạch kiểm thử & Bàn giao trước khi nộp
+## 6. Kế hoạch kiểm thử & Bàn giao trước khi nộp
 
 - [x] Kiểm tra hiển thị responsive (desktop `1280×800` và mobile `780×800`), không lỗi thanh cuộn thừa ở menu.
 - [x] Kiểm tra trang chủ chỉ hiển thị mục **Mới cập nhật**; **Góc sưu tầm** và **Tin tức** mở đúng trang từ thanh menu.
@@ -76,4 +84,4 @@ Xây dựng một website hoàn chỉnh kết hợp **3 chức năng chính** tr
 - [x] Kiểm tra áp dụng mã giảm giá hợp lệ, mã sai, điều kiện đơn tối thiểu và gỡ mã trên cả WooCommerce lẫn `[neko_checkout]`.
 - [x] Kiểm tra phép tính xác nhận đăng nhập sinh đủ 4 phép toán (`+`, `-`, `×`, `÷`), đếm ngược 3 lần thử và reset khi nhập đúng.
 - [x] Kiểm tra chạy thử sao lưu cơ sở dữ liệu lên Google Drive thành công (`wpvivid_backup`) và lịch kế tiếp khớp `00:00` giờ Việt Nam (`17:00 UTC`).
-- [x] Đưa đầy đủ mã nguồn, `README.md`, `KE_HOACH_DU_AN.md`, `Ke_Hoach_Xay_Dung_Website_AnimeList.docx`, `NHAT_KY_DUNG_AI.md`, `LICENSE`, `index.html` và slide thuyết trình `.pptx` lên GitHub.
+- [x] Đưa đầy đủ mã nguồn, `README.md`, `KE_HOACH_DU_AN.md`, `Ke_Hoach_Xay_Dung_Website_AnimeList.docx`, `NHAT_KY_DUNG_AI.md`, `LICENSE` và `index.html` lên GitHub.
