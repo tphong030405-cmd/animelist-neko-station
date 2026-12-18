@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AnimeList — Neko Station | Giới thiệu dự án</title>
+  <style>
+    :root {
+      --bg: #0f0d1a;
+      --surface: #1a1730;
+      --surface2: #262046;
+      --fg: #f2effc;
+      --muted: #a6a1c6;
+      --line: #342e5c;
+      --accent: #ff5c8a;
+      --accent-ink: #1c0710;
+      --accent2: #5ee7ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+    }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 18px 60px; }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 36px 28px;
+      margin-bottom: 24px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin: 0 0 8px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(26px, 4.5vw, 42px);
+      line-height: 1.15;
+    }
+    h1 span { color: var(--accent); }
+    .lead { color: var(--muted); max-width: 68ch; margin: 0 0 22px; font-size: 16px; }
+    .cta { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      border: 1px solid var(--line);
+      background: var(--surface2);
+      color: var(--fg);
+    }
+    .btn:hover { text-decoration: none; border-color: var(--accent2); }
+    .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .card h2 { margin: 0 0 8px; font-size: 18px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .meta-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .meta-box h2 { margin: 0 0 12px; font-size: 20px; }
+    ul { margin: 0; padding-left: 20px; color: var(--muted); }
+    li { margin: 6px 0; }
+    li strong { color: var(--fg); }
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Dự án Website WordPress · Đại học Lạc Hồng</p>
+      <h1>AnimeList — <span>Neko Station</span></h1>
+      <p class="lead">
+        Website kết hợp xem anime trực tuyến, chuyên mục tin tức anime xuyên suốt 12 tháng (đủ 20 bài viết)
+        và cửa hàng <strong>Góc sưu tầm</strong> tích hợp WooCommerce, mã giảm giá, bảo mật đăng nhập bằng phép tính
+        và sao lưu tự động lên Google Drive.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="https://animelist.id.vn/" target="_blank" rel="noopener">Mở website thực tế →</a>
+        <a class="btn" href="https://github.com/tphong030405-cmd/animelist-neko-station" target="_blank" rel="noopener">Xem mã nguồn GitHub</a>
+        <a class="btn" href="https://zalo.me/0946665705" target="_blank" rel="noopener">Liên hệ Zalo: 0946665705</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Kho phim Anime</h2>
+        <p>Trình phát chuyển tập tại chỗ không tải lại trang, hỗ trợ .mp4 và iframe, tự lưu tiến độ xem và phím tắt mũi tên.</p>
+      </article>
+      <article class="card">
+        <h2>Góc sưu tầm &amp; Mã giảm giá</h2>
+        <p>Tích hợp WooCommerce cho giỏ hàng, thanh toán và áp dụng mã ưu đãi (<code>NEKO10</code>, <code>ANIME20K</code>, <code>TANYA50K</code>).</p>
+      </article>
+      <article class="card">
+        <h2>Tin tức Anime (Tháng 1–12)</h2>
+        <p>Đủ 20 bài viết phân bổ đều 12 tháng trong năm kèm bộ lọc nhanh theo từng tháng và tìm kiếm AJAX tức thì.</p>
+      </article>
+      <article class="card">
+        <h2>Bảo mật &amp; Sao lưu 00:00</h2>
+        <p>Popup đăng nhập AJAX kèm phép tính xác nhận (tối đa 3 lần sai). Tự động sao lưu hằng ngày lúc 00:00 lên Google Drive.</p>
+      </article>
+    </section>
+
+    <section class="meta-box">
+      <h2>Tài liệu trong Repository</h2>
+      <ul>
+        <li><strong>wp-content/themes/neko-station/</strong> — Mã nguồn giao diện WordPress Neko Station.</li>
+        <li><strong>README.md</strong> — Tổng quan dự án, công nghệ, danh sách plugin và hướng dẫn cài đặt.</li>
+        <li><strong>KE_HOACH_DU_AN.md</strong> &amp; <strong>Ke_Hoach_Xay_Dung_Website_AnimeList.docx</strong> — Kế hoạch triển khai chi tiết.</li>
+        <li><strong>NHAT_KY_DUNG_AI.md</strong> — Nhật ký sử dụng AI có trách nhiệm trong quá trình thực hiện.</li>
+        <li><strong>Thuyet_Trinh_Animelist_id_vn.pptx</strong> — Bộ slide thuyết trình (14 slide, kèm logo LHU).</li>
+        <li><strong>LICENSE</strong> — Giấy phép mã nguồn mở MIT.</li>
+      </ul>
+    </section>
+
+    <footer>
+      © 2026 AnimeList — Neko Station · Hỗ trợ khách hàng: Zalo 0946665705
+    </footer>
+  </div>
+</body>
+</html>
