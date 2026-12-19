@@ -5,7 +5,7 @@ Website kết hợp **xem anime trực tuyến**, **tin tức anime 12 tháng** 
 - **Địa chỉ website:** https://animelist.id.vn/
 - **Ngôn ngữ & nền tảng:** WordPress 7.2, PHP 8.3, LiteSpeed, Theme `Neko Station` (`v1.0.8`), WooCommerce `11.3.2`.
 - **Liên hệ hỗ trợ (Zalo):** `0946665705` (https://zalo.me/0946665705)
-- **Giấy phép:** MIT License (`LICENSE`)
+- **Giấy phép:** GNU General Public License v2.0 or later (`GPL-2.0-or-later`, xem file `LICENSE`)
 
 ## Cấu trúc Repository
 - `wp-content/themes/neko-station/` — Mã nguồn giao diện WordPress tùy biến **Neko Station**.
@@ -14,8 +14,7 @@ Website kết hợp **xem anime trực tuyến**, **tin tức anime 12 tháng** 
 - `KE_HOACH_DU_AN.md` — Kế hoạch xây dựng và kiểm thử dự án (Markdown).
 - `Ke_Hoach_Xay_Dung_Website_AnimeList.docx` — Kế hoạch xây dựng dự án bản Word (`.docx`).
 - `NHAT_KY_DUNG_AI.md` — Nhật ký sử dụng AI có trách nhiệm trong quá trình phát triển.
-- `Thuyet_Trinh_Animelist_id_vn.pptx` — Slide thuyết trình 14 trang (có logo Trường Đại học Lạc Hồng & 4 slide trống).
-- `LICENSE` — Giấy phép MIT.
+- `LICENSE` — Giấy phép mã nguồn mở GNU GPL v2.0 trở lên (`GPL-2.0-or-later`, đồng nhất với WordPress & theme `Neko Station`).
 - `README.md` — Tài liệu tổng quan dự án.
 
 ## Tính năng chính
