@@ -3,7 +3,7 @@
 Website kết hợp **xem anime trực tuyến**, **tin tức anime 12 tháng** và **cửa hàng sưu tầm** xây dựng trên nền tảng **WordPress 7.2 + WooCommerce** cùng giao diện tùy biến **`Neko Station`**.
 
 - **Địa chỉ website:** https://animelist.id.vn/
-- **Ngôn ngữ & nền tảng:** WordPress 7.2, PHP 8.3, LiteSpeed, Theme `Neko Station` (`v1.2.2`), WooCommerce `11.4.1`.
+- **Ngôn ngữ & nền tảng:** WordPress 7.2, PHP 8.3, LiteSpeed, Theme `Neko Station` (`v1.2.3`), WooCommerce `11.4.1`.
 - **Liên hệ hỗ trợ (Zalo):** `0946665705` (https://zalo.me/0946665705)
 - **Giấy phép:** GNU General Public License v2.0 or later (`GPL-2.0-or-later`, xem file `LICENSE`)
 
@@ -28,6 +28,7 @@ Website kết hợp **xem anime trực tuyến**, **tin tức anime 12 tháng** 
 8. **Bình luận Góc sưu tầm & Bộ lọc cấm nói tục đa ngôn ngữ:** Cho phép khách bình luận trực tiếp tại `/cua-hang/#neko-shop-comments` và trên từng trang sản phẩm; bộ lọc `preprocess_comment` tự động chặn ngôn từ tục tĩu, từ đồng nghĩa và biến thể lách luật (tiếng Việt có/không dấu, Anh, Nhật, Trung, Hàn, Nga, Tây Ban Nha, Pháp, Đức, Thái, Indonesia) mà không chặn nhầm từ thông thường.
 9. **Tra cứu trạng thái & Hủy đơn hàng (`/tra-cuu-don-hang/`):** Shortcode `[neko_order_tracker]` hỗ trợ cả khách đã đăng nhập lẫn tra cứu bằng **Mã đơn + Email/SĐT**, hiển thị thanh tiến độ 3 bước, chi tiết sản phẩm/người nhận và nút **Hủy đơn hàng (đặt nhầm)** cho các đơn chưa hoàn tất (`pending`, `on-hold`, `processing`, `failed`).
 10. **SEO, Bảo mật & Tối ưu tốc độ:** Xác minh Google Search Console, nộp `wp-sitemap.xml`, biểu tượng chữ `AL` màu tím chuẩn favicon (`48×48` / `192×192`), chặn lộ user qua `/wp-json/wp/v2/users` (`404`) và `/?author=`, chặn `/readme.html` & `/license.txt`, bổ sung HTTP Security Headers (`HSTS`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`) và đạt PageSpeed Desktop `100/100/100/100`, Mobile `99/100/100/100`.
+11. **Giao diện Responsive tối ưu cho mọi điện thoại (`v1.2.3`):** Tự co khít khung đầu trang, thanh menu, ô tìm kiếm, trang sản phẩm WooCommerce (xếp dọc 1 cột), lưới Góc sưu tầm (`2 cột` trên điện thoại phổ thông `390–768px`, `1 cột` trên màn hình `≤ 360px`), trang xem phim và trang tra cứu đơn hàng — không tràn ngang (`0px` overflow) trên mọi kích thước điện thoại.
 
 ## Plugins sử dụng
 1. **WooCommerce** (`11.4.1`) — Quản lý sản phẩm, giỏ hàng, thanh toán (COD & QR), mã giảm giá và đơn hàng.

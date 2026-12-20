@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'NEKO_VER', '1.2.2' );
+define( 'NEKO_VER', '1.2.3' );
 
 /* ------------------------------------------------------------------
  * Thiết lập chung

@@ -525,3 +525,207 @@ a.chip{display:inline-block}
 .neko-ord-acts{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
 .neko-ord-hint{color:var(--muted);font-size:13px}
 @media (max-width:760px){.neko-track-fields,.neko-ord-grid,.neko-ord-steps{grid-template-columns:1fr}}
+
+/* ================= Responsive toi uu cho moi dien thoai ================= */
+html,body{max-width:100%;overflow-x:clip}
+main,.top,.wc-wrap,.narrow,.watch,.pdetail,.hero,.article-card,.co-card,.neko-shop-comments,.neko-ord-card{max-width:100%;min-width:0}
+.top{width:100%}
+.top>*{min-width:0}
+.nav ul{max-width:100%}
+img,video,iframe,svg{max-width:100%}
+
+@media (max-width:768px){
+  body{
+    padding-left:max(10px,env(safe-area-inset-left,0px));
+    padding-right:max(10px,env(safe-area-inset-right,0px));
+    padding-bottom:32px;
+    font-size:14.5px;
+  }
+  .top{
+    position:relative;
+    top:auto!important;
+    margin-top:8px;
+    padding:10px 12px;
+    border-radius:16px;
+    grid-template-columns:minmax(0,1fr) auto;
+    gap:8px 8px;
+  }
+  .logo{
+    grid-column:1;
+    grid-row:1;
+    font-size:clamp(14px,4.2vw,18px);
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .tools{
+    grid-column:2;
+    grid-row:1;
+    gap:6px;
+    flex-shrink:0;
+    justify-self:end;
+  }
+  .icon{
+    width:34px;
+    height:34px;
+    border-radius:10px;
+    font-size:16px;
+    padding:0;
+    display:inline-grid;
+    place-items:center;
+  }
+  .tools .btn{
+    min-height:34px;
+    padding:6px 10px;
+    font-size:12.5px;
+    border-radius:10px;
+    gap:5px;
+    white-space:nowrap;
+  }
+  .authbtn{max-width:106px}
+  .cartbtn b{padding:0 6px;min-width:19px;font-size:12px}
+  .nav{
+    grid-column:1/-1;
+    grid-row:2;
+    width:100%;
+    justify-self:stretch;
+    overflow:visible;
+  }
+  .nav ul{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    width:100%;
+  }
+  .nav li{max-width:100%}
+  .nav a{
+    padding:6px 10px;
+    font-size:13px;
+    border-radius:9px;
+  }
+  .search{
+    grid-column:1/-1;
+    grid-row:3;
+    width:100%;
+  }
+  .search input{
+    width:100%;
+    max-width:100%;
+    padding:9px 12px;
+    font-size:14px;
+  }
+  main{padding-top:18px}
+  .sec{margin-top:28px}
+  .sec-h h2,.page-h h1{font-size:21px}
+  .wc-wrap{padding:12px 0}
+
+  /* WooCommerce mobile shop, product, cart, account */
+  .woocommerce ul.products,
+  .woocommerce-page ul.products{
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:10px!important;
+    margin:0!important;
+    padding:0!important;
+  }
+  .woocommerce ul.products::before,
+  .woocommerce ul.products::after,
+  .woocommerce-page ul.products::before,
+  .woocommerce-page ul.products::after{display:none!important}
+  .woocommerce ul.products li.product,
+  .woocommerce-page ul.products li.product,
+  .woocommerce ul.products[class*="columns-"] li.product,
+  .woocommerce-page ul.products[class*="columns-"] li.product{
+    width:100%!important;
+    margin:0!important;
+    float:none!important;
+    padding:10px!important;
+    border-radius:14px!important;
+    min-width:0!important;
+  }
+  .woocommerce ul.products li.product .woocommerce-loop-product__title{
+    font-size:14px!important;
+    line-height:1.35!important;
+    overflow-wrap:anywhere;
+  }
+  .woocommerce ul.products li.product a.button{
+    width:100%;
+    text-align:center;
+    padding:8px 10px!important;
+    font-size:13px!important;
+  }
+  .woocommerce div.product div.images,
+  .woocommerce-page div.product div.images,
+  .woocommerce div.product div.summary,
+  .woocommerce-page div.product div.summary{
+    float:none!important;
+    width:100%!important;
+    max-width:100%!important;
+    margin:0 0 18px!important;
+  }
+  .woocommerce div.product .product_title{
+    font-size:22px!important;
+    line-height:1.25!important;
+    overflow-wrap:anywhere;
+  }
+  .woocommerce .woocommerce-breadcrumb{
+    font-size:12.5px;
+    line-height:1.45;
+    overflow-wrap:anywhere;
+    margin-bottom:12px;
+  }
+  .woocommerce div.product form.cart{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    align-items:center;
+  }
+  .woocommerce div.product .woocommerce-tabs ul.tabs{
+    display:flex!important;
+    flex-wrap:wrap;
+    gap:6px;
+    padding:0!important;
+    margin:0 0 12px!important;
+  }
+  .woocommerce div.product .woocommerce-tabs .panel{padding:16px!important}
+  .woocommerce-account .woocommerce-MyAccount-navigation,
+  .woocommerce-account .woocommerce-MyAccount-content{
+    float:none!important;
+    width:100%!important;
+    margin:0 0 16px!important;
+  }
+
+  /* Watch page, comments, orders, footer */
+  .stage{border-radius:14px}
+  .bigplay{width:60px;height:60px;margin:-30px 0 0 -30px;font-size:22px}
+  .now h1{font-size:20px}
+  .pn{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .neko-shop-comments,.neko-ord-card,.neko-track-form,.article-card,.co-card{padding:16px;border-radius:16px}
+  .chips{gap:6px}
+  .chip{padding:6px 10px;font-size:12.5px}
+  .coupon-pill{width:100%;justify-content:space-between}
+  .co-coupon-row{flex-wrap:wrap}
+  .co-coupon-row .btn{width:100%}
+  footer{flex-direction:column;align-items:center;text-align:center;margin-top:36px}
+}
+
+@media (max-width:360px){
+  .top{
+    grid-template-columns:minmax(0,1fr);
+    padding:9px 10px;
+  }
+  .logo{grid-column:1;grid-row:1}
+  .tools{
+    grid-column:1;
+    grid-row:2;
+    justify-self:stretch;
+    width:100%;
+    flex-wrap:wrap;
+  }
+  .tools .authbtn{flex:1;max-width:none}
+  .nav{grid-row:3}
+  .search{grid-row:4}
+  .woocommerce ul.products,
+  .woocommerce-page ul.products{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+}
