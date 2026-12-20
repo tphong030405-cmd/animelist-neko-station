@@ -8,20 +8,21 @@ $neko_note = get_theme_mod( 'neko_footer_note', 'Trang web này chỉ phục v�
 
 <footer>
     <span>&copy; <?php echo esc_html( date_i18n( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?></span>
-    <span>Giao diện Neko Station</span>
+    <span><a href="<?php echo esc_url( ( $p_about = get_page_by_path( 'gioi-thieu' ) ) ? get_permalink( $p_about ) : home_url( '/gioi-thieu/' ) ); ?>">Giới thiệu</a> · <a href="<?php echo esc_url( ( $p_priv = get_page_by_path( 'chinh-sach-bao-mat' ) ) ? get_permalink( $p_priv ) : home_url( '/chinh-sach-bao-mat/' ) ); ?>">Chính sách bảo mật</a> · <a href="<?php echo esc_url( ( $p_ret = get_page_by_path( 'chinh-sach-doi-tra' ) ) ? get_permalink( $p_ret ) : home_url( '/chinh-sach-doi-tra/' ) ); ?>">Chính sách đổi trả</a></span>
+    <span>Hỗ trợ khách hàng: <a href="https://zalo.me/0946665705" target="_blank" rel="noopener">Zalo 0946665705</a> · <a href="<?php echo esc_url( ( $cp = get_page_by_path( 'lien-he' ) ) ? get_permalink( $cp ) : home_url( '/lien-he/' ) ); ?>">Liên hệ</a></span>
     <?php if ( $neko_note ) : ?>
         <p class="note"><?php echo esc_html( $neko_note ); ?></p>
     <?php endif; ?>
 </footer>
 
 <div class="overlay right" id="cart-overlay" data-act="cart-overlay" hidden>
-    <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Giỏ hàng">
+    <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Giỏ hàng">
         <h2>Giỏ hàng</h2>
         <div class="citems" id="cart-items"></div>
         <div class="total"><span>Tổng cộng</span><span id="cart-total">0 ₫</span></div>
         <button type="button" class="btn primary" id="cart-checkout" data-act="checkout" disabled>Mua đồ</button>
         <button type="button" class="btn" style="margin-top:8px" data-act="cart-close">Đóng</button>
-    </aside>
+    </div>
 </div>
 
 <div class="overlay" id="auth-overlay" data-act="auth-overlay" hidden>
@@ -56,6 +57,7 @@ $neko_note = get_theme_mod( 'neko_footer_note', 'Trang web này chỉ phục v�
                     <label for="neko-pwd">Mật khẩu</label>
                     <input id="neko-pwd" name="pwd" type="password" required autocomplete="current-password">
                 </div>
+                <?php echo neko_math_field_html( 'modal' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
                 <label class="auth-check"><input type="checkbox" name="remember" value="1" checked> Ghi nhớ đăng nhập</label>
                 <div class="mact">
                     <a class="auth-link" href="<?php echo esc_url( wp_lostpassword_url() ); ?>">Quên mật khẩu?</a>

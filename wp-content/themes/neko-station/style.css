@@ -1,9 +1,9 @@
 /*
 Theme Name: Neko Station
-Theme URI: https://example.com/
+Theme URI: https://animelist.id.vn/
 Author: Neko Station
 Description: Giao diện WordPress chủ đề anime: kho phim đổi tập không tải lại trang, cửa hàng có giỏ hàng, tìm kiếm trực tiếp. Chỉ phục vụ cho học tập.
-Version: 1.0.0
+Version: 1.2.0
 Requires at least: 5.8
 Tested up to: 6.6
 Requires PHP: 7.4
@@ -25,13 +25,13 @@ Text Domain: neko-station
 @media (prefers-color-scheme: light){
   :root:not([data-theme="dark"]){
     --bg:#fbf6fa;--surface:#ffffff;--surface2:#f3eaf6;--fg:#221832;--muted:#6a6183;--line:#e5d9ea;
-    --accent:#d91a56;--accent-ink:#ffffff;--accent2:#0a7f9c;--good:#16803c;--bad:#c62828;
+    --accent:#d91a56;--accent-ink:#ffffff;--accent2:#065f75;--good:#16803c;--bad:#c62828;
     --shadow:0 10px 30px rgba(60,30,90,.12);color-scheme:light;
   }
 }
 :root[data-theme="light"]{
   --bg:#fbf6fa;--surface:#ffffff;--surface2:#f3eaf6;--fg:#221832;--muted:#6a6183;--line:#e5d9ea;
-  --accent:#d91a56;--accent-ink:#ffffff;--accent2:#0a7f9c;--good:#16803c;--bad:#c62828;
+  --accent:#d91a56;--accent-ink:#ffffff;--accent2:#065f75;--good:#16803c;--bad:#c62828;
   --shadow:0 10px 30px rgba(60,30,90,.12);color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -307,3 +307,221 @@ a.chip{display:inline-block}
 .wc-block-components-text-input label,.wc-block-components-checkbox__label,.wc-block-components-radio-control__label,.wc-block-components-title,.wc-block-components-totals-item__label,.wc-block-components-totals-item__value,.wc-block-components-product-name,.wc-block-components-product-price,.wc-block-order-confirmation-totals,.wc-block-order-confirmation-summary{color:var(--fg)!important}
 .wc-block-components-product-metadata,.wc-block-components-radio-control__description,.wc-block-components-checkout-step__description{color:var(--muted)!important}
 .wc-block-components-radio-control__option,.wc-block-components-address-card{background:var(--surface);border-color:var(--line);color:var(--fg)}
+
+/* Thanh dieu huong tren thanh tim kiem + Zalo + Tin tuc + Lien he */
+.top{grid-template-columns:auto 1fr auto;gap:10px 14px}
+.logo{grid-column:1;grid-row:1}
+.nav{grid-column:2;grid-row:1;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;justify-self:center;max-width:100%}
+.nav::-webkit-scrollbar{display:none}
+.nav ul{flex-wrap:nowrap;align-items:center}
+.nav a{display:block;line-height:1.25}
+.nav a.nav-zalo{color:var(--accent2);border:1px solid var(--line);background:var(--bg);font-weight:700}
+.nav a.nav-zalo:hover{border-color:var(--accent2);background:var(--surface2);color:var(--accent2)}
+.tools{grid-column:3;grid-row:1}
+.search{grid-column:1/-1;grid-row:2}
+@media (max-width:1080px){
+  .top{grid-template-columns:auto 1fr auto}
+  .nav{grid-column:1/-1;grid-row:2;justify-self:stretch;overflow:visible}
+  .nav ul{flex-wrap:wrap;gap:6px}
+  .search{grid-column:1/-1;grid-row:3}
+}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{padding:7px 13px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:13px;font-weight:600;white-space:nowrap}
+.chip:hover{color:var(--fg);border-color:var(--accent2)}
+.chip.on{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.news-meta{color:var(--accent2)!important;font-size:12px!important;font-weight:700;margin:0 0 4px!important}
+.news-exc{margin-top:6px!important;font-size:13px!important;line-height:1.45}
+.article-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px}
+.article-head{margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.article-head h1{margin:6px 0 8px;font-size:clamp(24px,3.6vw,34px);line-height:1.2;font-weight:800}
+.article-sub{color:var(--muted);font-size:14px;margin:0}
+.article-nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.support-banner{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:20px;padding:16px 18px;background:var(--surface2);border:1px solid var(--line);border-radius:16px}
+.support-banner p{margin:0;font-size:14px;color:var(--fg)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:18px;align-items:start}
+.zalo-actions{display:flex;gap:8px;flex-wrap:wrap}
+@media (max-width:800px){.contact-grid{grid-template-columns:1fr}}
+
+/* Ma giam gia WooCommerce & Thanh toan */
+.coupon-bar{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:18px}
+.coupon-bar-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.coupon-bar-h strong{font-size:15px}
+.coupon-bar-h span{font-size:13px;color:var(--muted)}
+.coupon-pills{display:flex;flex-wrap:wrap;gap:8px}
+.coupon-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:12px;border:1px dashed var(--accent2);background:var(--bg);color:var(--fg);font-size:13px;cursor:pointer}
+.coupon-pill:hover{background:var(--surface2);border-color:var(--accent)}
+.coupon-pill b{color:var(--accent2);letter-spacing:.03em}
+.coupon-pill small{color:var(--muted);font-size:12px}
+.co-coupon-box{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.co-coupon-row{display:flex;gap:8px;align-items:center}
+.co-coupon-row input{flex:1;min-width:0;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;text-transform:uppercase}
+.co-discount{display:flex;justify-content:space-between;align-items:center;margin-top:8px;color:var(--good);font-size:15px;font-weight:700}
+.co-final{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:18px}
+.wc-block-components-totals-coupon{border-top:1px solid var(--line);padding-top:12px}
+.wc-block-components-totals-coupon .wc-block-components-panel__button{color:var(--fg)!important;font-weight:700}
+.wc-block-components-totals-coupon__form{display:flex;gap:8px;align-items:flex-start}
+.wc-block-components-totals-coupon__input{flex:1}
+.wc-block-components-totals-coupon__button{background:var(--accent)!important;color:var(--accent-ink)!important;border:0!important;border-radius:12px!important;font-weight:700!important;min-height:48px}
+.wc-block-components-chip{background:var(--surface2)!important;color:var(--fg)!important;border:1px solid var(--accent2)!important;border-radius:99px!important;padding:4px 10px!important}
+.wc-block-components-chip .wc-block-components-chip__remove{color:var(--accent)!important}
+.wc-block-components-totals-discount .wc-block-components-totals-item__value{color:var(--good)!important;font-weight:700}
+.wc-block-components-validation-error{color:var(--bad)!important;font-size:13px}
+.wc-block-components-notice-snackbar,.wc-block-components-notice-snackbar.wc-block-components-notice-banner,.components-snackbar{background:var(--surface2)!important;color:var(--fg)!important;border:1px solid var(--line)!important;box-shadow:var(--shadow)!important}
+.wc-block-components-notice-snackbar *,.components-snackbar *{color:var(--fg)!important}
+
+/* Phep tinh xac nhan dang nhap */
+.neko-math-row{display:flex;gap:10px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.neko-math-q{display:inline-flex;align-items:center;justify-content:center;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--accent2);font-family:monospace;font-size:18px;font-weight:800;letter-spacing:.06em}
+.neko-math-input{font-weight:700}
+.neko-math-lock{color:var(--bad);font-size:14px;font-weight:600;margin:4px 0 0}
+
+/* An khung nhap ma giam gia o Thanh toan, va an o Gio hang khi da ap dung 1 ma */
+.wp-block-woocommerce-checkout .wp-block-woocommerce-checkout-order-summary-coupon-form-block,
+.wp-block-woocommerce-checkout .wc-block-components-totals-wrapper:has(.wc-block-components-totals-coupon),
+.wp-block-woocommerce-checkout .wc-block-components-totals-coupon,
+.wp-block-woocommerce-cart:has(.wc-block-components-totals-discount .wc-block-components-chip) .wp-block-woocommerce-cart-order-summary-coupon-form-block,
+.wp-block-woocommerce-cart:has(.wc-block-components-totals-discount .wc-block-components-chip) .wc-block-components-totals-wrapper:has(.wc-block-components-totals-coupon),
+.wp-block-woocommerce-cart:has(.wc-block-components-totals-discount .wc-block-components-chip) .wc-block-components-totals-coupon{display:none!important}
+.neko-qr-pay{margin-top:12px;padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--bg);text-align:center}
+.neko-qr-pay img{display:block;margin:0 auto 10px;max-width:240px;width:100%;height:auto;border-radius:12px;background:#fff;padding:8px;border:1px solid var(--line)}
+.neko-qr-pay p{margin:0;font-size:13px;color:var(--muted);line-height:1.5}
+.neko-qr-thankyou{margin:18px 0 22px;max-width:360px}
+
+/* Fix WooCommerce Blocks notice banner contrast in dark & light modes */
+.wc-block-components-notice-banner,
+.wc-block-components-notice-banner.is-default,
+.wc-block-components-notice-banner.is-info {
+  background-color: #191d36 !important;
+  border-color: #6366f1 !important;
+  color: #eef2ff !important;
+}
+.wc-block-components-notice-banner.is-error {
+  background-color: #2c131d !important;
+  border-color: #f43f5e !important;
+  color: #ffe4e6 !important;
+}
+.wc-block-components-notice-banner.is-warning {
+  background-color: #2b2112 !important;
+  border-color: #f59e0b !important;
+  color: #fef3c7 !important;
+}
+.wc-block-components-notice-banner.is-success {
+  background-color: #10261e !important;
+  border-color: #22c55e !important;
+  color: #dcfce7 !important;
+}
+.wc-block-components-notice-banner .wc-block-components-notice-banner__content,
+.wc-block-components-notice-banner .wc-block-components-notice-banner__content *,
+.wc-block-components-notice-banner p,
+.wc-block-components-notice-banner li,
+.wc-block-components-notice-banner strong,
+.wc-block-components-notice-banner a {
+  color: inherit !important;
+}
+.wc-block-components-notice-banner .wc-block-components-notice-banner__dismiss {
+  color: inherit !important;
+  background: transparent !important;
+  opacity: .85;
+}
+.wc-block-components-notice-banner .wc-block-components-notice-banner__dismiss:hover {
+  opacity: 1;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .wc-block-components-notice-banner,
+  :root:not([data-theme="dark"]) .wc-block-components-notice-banner.is-default,
+  :root:not([data-theme="dark"]) .wc-block-components-notice-banner.is-info {
+    background-color: #eef2ff !important;
+    border-color: #6366f1 !important;
+    color: #1e1b4b !important;
+  }
+  :root:not([data-theme="dark"]) .wc-block-components-notice-banner.is-error {
+    background-color: #fff1f2 !important;
+    border-color: #e11d48 !important;
+    color: #881337 !important;
+  }
+  :root:not([data-theme="dark"]) .wc-block-components-notice-banner.is-warning {
+    background-color: #fffbeb !important;
+    border-color: #d97706 !important;
+    color: #78350f !important;
+  }
+  :root:not([data-theme="dark"]) .wc-block-components-notice-banner.is-success {
+    background-color: #f0fdf4 !important;
+    border-color: #16a34a !important;
+    color: #14532d !important;
+  }
+}
+:root[data-theme="light"] .wc-block-components-notice-banner,
+:root[data-theme="light"] .wc-block-components-notice-banner.is-default,
+:root[data-theme="light"] .wc-block-components-notice-banner.is-info {
+  background-color: #eef2ff !important;
+  border-color: #6366f1 !important;
+  color: #1e1b4b !important;
+}
+:root[data-theme="light"] .wc-block-components-notice-banner.is-error {
+  background-color: #fff1f2 !important;
+  border-color: #e11d48 !important;
+  color: #881337 !important;
+}
+:root[data-theme="light"] .wc-block-components-notice-banner.is-warning {
+  background-color: #fffbeb !important;
+  border-color: #d97706 !important;
+  color: #78350f !important;
+}
+:root[data-theme="light"] .wc-block-components-notice-banner.is-success {
+  background-color: #f0fdf4 !important;
+  border-color: #16a34a !important;
+  color: #14532d !important;
+}
+
+/* Shop quick bar, community comments, and order tracker */
+.neko-shop-bar{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.neko-shop-comments{margin-top:42px;padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:18px}
+.neko-cmt-rule,.neko-cmt-note,.neko-cmt-empty{color:var(--muted);font-size:14px;margin:0 0 14px}
+.neko-cmt-box form p{margin:0 0 12px}
+.neko-cmt-box label{display:block;font-weight:600;margin-bottom:6px}
+.neko-cmt-box input[type="text"],.neko-cmt-box input[type="email"],.neko-cmt-box input[type="url"],.neko-cmt-box textarea{width:100%;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font:inherit}
+.neko-cmt-list{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px}
+.neko-cmt-item{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.neko-cmt-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.neko-cmt-head time{color:var(--muted);font-size:12px}
+.neko-cmt-body p{margin:0}
+.neko-track-form{margin:18px 0 24px;padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.neko-track-fields{display:grid;grid-template-columns:1fr 1.6fr auto;gap:12px;align-items:end}
+.neko-track-fields label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.neko-track-fields input{background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font:inherit;width:100%}
+.neko-ord-alert{padding:12px 16px;border-radius:12px;margin:12px 0;font-weight:600;border:1px solid transparent}
+.neko-ord-alert.ok{background:#10261e;border-color:#22c55e;color:#dcfce7}
+.neko-ord-alert.err{background:#2c131d;border-color:#f43f5e;color:#ffe4e6}
+:root[data-theme="light"] .neko-ord-alert.ok{background:#f0fdf4;border-color:#16a34a;color:#14532d}
+:root[data-theme="light"] .neko-ord-alert.err{background:#fff1f2;border-color:#e11d48;color:#881337}
+.neko-ord-section{margin-top:26px}
+.neko-ord-section>h2{margin:0 0 14px;font-size:20px}
+.neko-ord-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px}
+.neko-ord-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.neko-ord-head h3{margin:0;font-size:18px}
+.neko-ord-sub{margin:4px 0 0;color:var(--muted);font-size:13px}
+.neko-ord-badge{padding:6px 12px;border-radius:99px;font-size:13px;font-weight:700;white-space:nowrap}
+.neko-ord-badge.tone-warn{background:rgba(245,158,11,.18);color:#fbbf24;border:1px solid rgba(245,158,11,.45)}
+.neko-ord-badge.tone-info{background:rgba(99,102,241,.2);color:#a5b4fc;border:1px solid rgba(99,102,241,.45)}
+.neko-ord-badge.tone-good{background:rgba(34,197,94,.18);color:#4ade80;border:1px solid rgba(34,197,94,.45)}
+.neko-ord-badge.tone-bad{background:rgba(244,63,94,.18);color:#fda4af;border:1px solid rgba(244,63,94,.45)}
+:root[data-theme="light"] .neko-ord-badge.tone-warn{color:#92400e}
+:root[data-theme="light"] .neko-ord-badge.tone-info{color:#3730a3}
+:root[data-theme="light"] .neko-ord-badge.tone-good{color:#166534}
+:root[data-theme="light"] .neko-ord-badge.tone-bad{color:#9f1239}
+.neko-ord-steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 18px;padding:0}
+.neko-ord-steps li{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);color:var(--muted);font-size:13px;font-weight:600}
+.neko-ord-steps li span{width:24px;height:24px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;background:var(--surface2);font-size:12px;flex:none}
+.neko-ord-steps li.done{border-color:var(--accent2);color:var(--fg)}
+.neko-ord-steps li.done span{background:var(--accent);color:var(--accent-ink)}
+.neko-ord-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+.neko-ord-grid h4{margin:0 0 10px;font-size:15px}
+.neko-ord-grid p{margin:0 0 6px;font-size:14px}
+.neko-ord-items{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px}
+.neko-ord-items li{display:flex;justify-content:space-between;gap:12px;padding-bottom:8px;border-bottom:1px dashed var(--line);font-size:14px}
+.neko-ord-totals{display:grid;gap:6px;font-size:14px}
+.neko-ord-totals>div{display:flex;justify-content:space-between;gap:12px}
+.neko-ord-totals .grand{padding-top:8px;border-top:1px solid var(--line);font-size:16px;color:var(--accent2)}
+.neko-ord-acts{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.neko-ord-hint{color:var(--muted);font-size:13px}
+@media (max-width:760px){.neko-track-fields,.neko-ord-grid,.neko-ord-steps{grid-template-columns:1fr}}

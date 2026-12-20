@@ -34,7 +34,10 @@
     try { cart = JSON.parse(localStorage.getItem('neko.cart.v1') || '{}') || {}; } catch (e) { cart = {}; }
     function saveCart() { try { localStorage.setItem('neko.cart.v1', JSON.stringify(cart)); } catch (e) {} }
     function cartCount() { return Object.keys(cart).reduce(function (s, k) { return s + cart[k].q; }, 0); }
-    function badge() { var n = $('#cartN'); if (n) { n.textContent = cartCount(); } }
+    function badge() {
+        var n = $('#cartN');
+        if (n && $('[data-act="cart-open"]')) { n.textContent = cartCount(); }
+    }
 
     function renderCart() {
         var box = $('#cart-items'), tot = $('#cart-total'), btn = $('#cart-checkout');
@@ -67,7 +70,7 @@
         });
         tot.textContent = vnd(total);
         btn.disabled = !ids.length;
-        badge();
+            badge();
     }
     function openCart() { var o = $('#cart-overlay'); if (o) { renderCart(); o.hidden = false; } }
     function closeCart() { var o = $('#cart-overlay'); if (o) { o.hidden = true; } }
@@ -75,7 +78,7 @@
     function checkout() {
         if (!Object.keys(cart).length) { return; }
         closeCart();
-        location.href = (window.NEKO && NEKO.checkoutUrl) || '/index.php/dat-hang/';
+        location.href = (window.NEKO && NEKO.checkoutUrl) || '/dat-hang/';
     }
 
     /* ---------------- tìm kiếm trực tiếp ---------------- */
@@ -90,7 +93,7 @@
             resBox.hidden = false;
             return;
         }
-        [['anime', 'Anime'], ['san_pham', 'Sản phẩm']].forEach(function (g) {
+        [['anime', 'Anime'], ['post', 'Tin tức'], ['product', 'Sản phẩm'], ['san_pham', 'Sản phẩm']].forEach(function (g) {
             var list = items.filter(function (x) { return x.type === g[0]; });
             if (!list.length) { return; }
             var h = D.createElement('h4'); h.textContent = g[1]; resBox.appendChild(h);
@@ -222,6 +225,34 @@
             b.classList.toggle('primary', b.getAttribute('data-tab') === tab);
         });
     }
+    function applyMath(box, data) {
+        if (!box || !data) { return; }
+        if (data.locked && data.locked > 0) {
+            var mins = Math.ceil(data.locked / 60);
+            box.innerHTML = '<label>Phép tính xác nhận (tối đa 3 lần) *</label><p class="neko-math-lock">Bạn đã nhập sai quá 3 lần. Vui lòng thử lại sau ' + mins + ' phút.</p>';
+            return;
+        }
+        var q = $('.neko-math-q', box), tok = $('.neko-math-token', box), inp = $('.neko-math-input', box);
+        if (q && data.question) { q.textContent = data.question; }
+        if (tok && data.token) { tok.value = data.token; }
+        if (inp) { inp.value = ''; }
+    }
+    function refreshMath(box) {
+        if (!box) { return; }
+        var btn = $('.neko-math-refresh', box);
+        if (btn) { btn.disabled = true; }
+        fetch(((window.NEKO && NEKO.ajax) || '/wp-admin/admin-ajax.php') + '?action=neko_math_refresh')
+            .then(function (r) { return r.json(); })
+            .then(function (res) {
+                if (res && res.success && res.data) {
+                    applyMath(box, res.data);
+                    var inp = $('.neko-math-input', box);
+                    if (inp) { inp.focus(); }
+                }
+            })
+            .catch(function () {})
+            .finally(function () { if (btn) { btn.disabled = false; } });
+    }
     function submitAuth(form, action) {
         var msg = $('#auth-msg'), btn = $('button[type="submit"]', form);
         if (msg) { msg.hidden = true; msg.classList.remove('ok'); }
@@ -238,6 +269,7 @@
                     setTimeout(function () { location.reload(); }, 500);
                 } else {
                     if (msg) { msg.textContent = (res && res.data && res.data.message) || 'Có lỗi xảy ra, vui lòng thử lại.'; msg.hidden = false; }
+                    if (res && res.data && res.data.newMath) { applyMath($('[data-math-box]', form), res.data.newMath); }
                     if (btn) { btn.disabled = false; }
                 }
             })
@@ -261,6 +293,29 @@
         if (act === 'cart-overlay') { if (e.target === t) { closeCart(); } return; }
         if (act === 'auth-overlay') { if (e.target === t) { closeAuth(); } return; }
         switch (act) {
+            case 'math-refresh': refreshMath(t.closest('[data-math-box]')); break;
+            case 'copy-coupon': {
+                var code = t.getAttribute('data-code') || '';
+                if (!code) { break; }
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(code).catch(function () {});
+                }
+                var nekoC = $('#neko-coupon-code');
+                if (nekoC) { nekoC.value = code; nekoC.focus(); }
+                var wcBtn = $('.wc-block-components-totals-coupon .wc-block-components-panel__button[aria-expanded="false"]');
+                if (wcBtn) { wcBtn.click(); }
+                toast('Đã sao chép mã: ' + code);
+                break;
+            }
+            case 'copy-zalo': {
+                var zp = (window.NEKO && NEKO.zaloPhone) || '0946665705';
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(zp).then(function () { toast('Đã sao chép số Zalo: ' + zp); }, function () { toast('Số Zalo: ' + zp); });
+                } else {
+                    toast('Số Zalo: ' + zp);
+                }
+                break;
+            }
             case 'theme': toggleTheme(); break;
             case 'auth-open': openAuth(); break;
             case 'auth-close': closeAuth(); break;
@@ -298,19 +353,38 @@
         if (e.key === 'ArrowLeft') { setEpisode(cur - 1, true); }
     });
 
+    /* ---------------- tự mở khung mã giảm giá WooCommerce ---------------- */
+    if (D.querySelector('.wp-block-woocommerce-cart') && !D.querySelector('.wc-block-components-totals-discount .wc-block-components-chip')) {
+        var openCouponPanel = function () {
+            if ($('.wc-block-components-totals-discount .wc-block-components-chip')) { return true; }
+            var btn = $('.wc-block-components-totals-coupon .wc-block-components-panel__button[aria-expanded="false"]');
+            if (btn) { btn.click(); return true; }
+            return false;
+        };
+        if (!openCouponPanel()) {
+            var obs = new MutationObserver(function () {
+                if (openCouponPanel()) { obs.disconnect(); }
+            });
+            obs.observe(D.body, { childList: true, subtree: true });
+            setTimeout(function () { obs.disconnect(); }, 6000);
+        }
+    }
+
     /* ---------------- trang đặt hàng ---------------- */
     var coForm = $('#neko-checkout-form');
     if (coForm) {
         var coEmpty = $('#neko-checkout-empty'), coWrap = $('#neko-checkout-wrap'), coItems = $('#neko-checkout-items'), coTot = $('#neko-checkout-total');
+        var coFinal = $('#neko-checkout-final'), coDiscRow = $('#neko-checkout-discount-row'), coDiscVal = $('#neko-checkout-discount'), coDiscLab = $('#neko-checkout-coupon-label');
+        var cpIn = $('#neko-coupon-code'), cpApply = $('#neko-coupon-apply'), cpRem = $('#neko-coupon-remove'), cpMsg = $('#neko-coupon-msg'), cpHidden = $('#neko-coupon-hidden');
+        var subtotal = 0;
         var ids = Object.keys(cart);
         if (!ids.length) {
             if (coEmpty) { coEmpty.hidden = false; }
         } else {
             if (coWrap) { coWrap.hidden = false; }
-            var total = 0;
             ids.forEach(function (id) {
                 var it = cart[id];
-                total += it.p * it.q;
+                subtotal += it.p * it.q;
                 var row = D.createElement('div'); row.className = 'ci';
                 var th = D.createElement('span'); th.className = 'th';
                 if (it.i) { var im = D.createElement('img'); im.src = it.i; im.alt = ''; th.appendChild(im); }
@@ -321,7 +395,69 @@
                 row.appendChild(th); row.appendChild(m);
                 coItems.appendChild(row);
             });
-            if (coTot) { coTot.textContent = vnd(total); }
+            if (coTot) { coTot.textContent = vnd(subtotal); }
+            if (coFinal) { coFinal.textContent = vnd(subtotal); }
+        }
+
+        function resetCoupon(keepMsg) {
+            if (cpHidden) { cpHidden.value = ''; }
+            if (coDiscRow) { coDiscRow.hidden = true; }
+            if (coFinal) { coFinal.textContent = vnd(subtotal); }
+            if (cpRem) { cpRem.hidden = true; }
+            if (!keepMsg && cpMsg) { cpMsg.hidden = true; cpMsg.classList.remove('ok'); }
+        }
+
+        function applyNekoCoupon() {
+            if (!cpIn) { return; }
+            var code = cpIn.value.trim().toUpperCase();
+            if (!code) {
+                if (cpMsg) { cpMsg.textContent = 'Vui lòng nhập mã giảm giá.'; cpMsg.classList.remove('ok'); cpMsg.hidden = false; }
+                return;
+            }
+            if (cpMsg) { cpMsg.hidden = true; cpMsg.classList.remove('ok'); }
+            if (cpApply) { cpApply.disabled = true; cpApply.textContent = 'Đang kiểm tra...'; }
+            var fd = new FormData();
+            fd.append('action', 'neko_apply_coupon');
+            fd.append('nonce', (window.NEKO && NEKO.couponNonce) || '');
+            fd.append('code', code);
+            fd.append('subtotal', String(Math.round(subtotal)));
+            fetch((window.NEKO && NEKO.ajax) || '/wp-admin/admin-ajax.php', { method: 'POST', body: fd, credentials: 'same-origin' })
+                .then(function (r) { return r.json(); })
+                .then(function (res) {
+                    if (res && res.success && res.data) {
+                        if (cpHidden) { cpHidden.value = res.data.code; }
+                        if (cpIn) { cpIn.value = res.data.code; }
+                        if (coDiscLab) { coDiscLab.textContent = res.data.code; }
+                        if (coDiscVal) { coDiscVal.textContent = '-' + vnd(res.data.discount); }
+                        if (coDiscRow) { coDiscRow.hidden = false; }
+                        if (coFinal) { coFinal.textContent = vnd(res.data.total); }
+                        if (cpRem) { cpRem.hidden = false; }
+                        if (cpMsg) { cpMsg.textContent = 'Đã áp dụng mã ' + res.data.code + ' (' + res.data.label + ').'; cpMsg.classList.add('ok'); cpMsg.hidden = false; }
+                        toast('Đã áp dụng mã ' + res.data.code);
+                    } else {
+                        resetCoupon(true);
+                        if (cpMsg) { cpMsg.textContent = (res && res.data && res.data.message) || 'Không thể áp dụng mã giảm giá.'; cpMsg.classList.remove('ok'); cpMsg.hidden = false; }
+                    }
+                    if (cpApply) { cpApply.disabled = false; cpApply.textContent = 'Áp dụng'; }
+                })
+                .catch(function () {
+                    if (cpMsg) { cpMsg.textContent = 'Lỗi kết nối máy chủ.'; cpMsg.classList.remove('ok'); cpMsg.hidden = false; }
+                    if (cpApply) { cpApply.disabled = false; cpApply.textContent = 'Áp dụng'; }
+                });
+        }
+
+        if (cpApply) { cpApply.addEventListener('click', applyNekoCoupon); }
+        if (cpIn) {
+            cpIn.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter') { e.preventDefault(); applyNekoCoupon(); }
+            });
+        }
+        if (cpRem) {
+            cpRem.addEventListener('click', function () {
+                if (cpIn) { cpIn.value = ''; }
+                resetCoupon(false);
+                toast('Đã gỡ mã giảm giá.');
+            });
         }
 
         coForm.addEventListener('submit', function (e) {
@@ -363,5 +499,62 @@
         });
     }
 
-    badge();
+    /* ---------------- form liên hệ khách hàng ---------------- */
+    var ctForm = $('#neko-contact-form');
+    if (ctForm) {
+        ctForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var msg = $('#neko-contact-msg'), btn = $('#ct-submit');
+            if (msg) { msg.hidden = true; msg.classList.remove('ok'); }
+            if (btn) { btn.disabled = true; btn.textContent = 'Đang gửi...'; }
+            var fd = new FormData(ctForm);
+            fd.append('action', 'neko_submit_contact');
+            fd.append('nonce', (window.NEKO && NEKO.contactNonce) || '');
+            fetch((window.NEKO && NEKO.ajax) || '/wp-admin/admin-ajax.php', { method: 'POST', body: fd, credentials: 'same-origin' })
+                .then(function (r) { return r.json(); })
+                .then(function (res) {
+                    if (res && res.success) {
+                        if (msg) { msg.textContent = (res.data && res.data.message) || 'Đã gửi liên hệ thành công!'; msg.classList.add('ok'); msg.hidden = false; }
+                        toast('Đã gửi liên hệ thành công!');
+                        ctForm.reset();
+                    } else {
+                        if (msg) { msg.textContent = (res && res.data && res.data.message) || 'Không thể gửi liên hệ.'; msg.hidden = false; }
+                    }
+                    if (btn) { btn.disabled = false; btn.textContent = 'Gửi liên hệ'; }
+                })
+                .catch(function () {
+                    if (msg) { msg.textContent = 'Lỗi kết nối máy chủ.'; msg.hidden = false; }
+                    if (btn) { btn.disabled = false; btn.textContent = 'Gửi liên hệ'; }
+                });
+        });
+    }
+
+/* ---------------- hiển thị mã QR trên WooCommerce Checkout ---------------- */
+    if (D.querySelector('.wp-block-woocommerce-checkout') && window.NEKO && NEKO.qrUrl) {
+        var injectQr = function () {
+            var radio = $('#radio-control-wc-payment-method-options-bacs');
+            if (!radio) { return; }
+            var item = radio.closest('.wc-block-components-radio-control-accordion-option') || radio.parentElement;
+            if (!item) { return; }
+            var content = $('#radio-control-wc-payment-method-options-bacs__content') || $('.wc-block-components-radio-control-accordion-content', item);
+            if (content && !$('.neko-qr-pay', content)) {
+                var box = D.createElement('div');
+                box.className = 'neko-qr-pay';
+                var img = D.createElement('img');
+                img.src = NEKO.qrUrl;
+                img.alt = 'Mã QR thanh toán AnimeList';
+                img.width = 240;
+                var p = D.createElement('p');
+                p.innerHTML = 'Quét mã QR để chuyển khoản đúng tổng tiền đơn hàng.<br>Cần duyệt nhanh gửi biên lai qua <strong>Zalo: 0946665705</strong>.';
+                box.appendChild(img);
+                box.appendChild(p);
+                content.appendChild(box);
+            }
+        };
+        injectQr();
+        var qrObs = new MutationObserver(injectQr);
+        qrObs.observe(D.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['checked', 'aria-expanded', 'class'] });
+    }
+
+        badge();
 })();
